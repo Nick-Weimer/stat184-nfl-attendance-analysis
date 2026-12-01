@@ -1,0 +1,116 @@
+---
+title: "NFL Attendance vs. Team Winning Percentage"
+author: "Dylan Bonasera, Elijah Grandas, Nick Manone, Nick Weimer"
+date: today
+format:
+  html:
+    toc: true
+    embed-resources: true
+  docx:
+    toc: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+```{r}
+#| label: setup
+
+library(tidyverse)
+```
+
+```{r}
+#| label: load-data
+
+attendance_raw <- read_csv("data/raw/attendance.csv")
+
+team_data_raw <- read_csv(
+  "data/raw/raw_NFLTeamData.csv"
+)
+```
+
+```{r}
+#| label: inspect-raw-data
+
+glimpse(attendance_raw)
+
+glimpse(team_data_raw)
+
+nrow(attendance_raw)
+nrow(team_data_raw)
+```
+## Wrangling
+
+We first restrict both datasets to the 2003–2019 NFL seasons, which are the years shared by our data sources.
+
+```{r}
+#| label: filter-seasons
+
+attendance_filtered <- attendance_raw |>
+  filter(year >= 2003, year <= 2019)
+
+team_data_filtered <- team_data_raw |>
+  filter(year >= 2003, year <= 2019)
+
+nrow(attendance_filtered)
+nrow(team_data_filtered)
+```
+
+```{r}
+#| label: select-variables
+
+attendance_selected <- attendance_filtered |>
+  select(year, team, team_name, home)
+
+team_data_selected <- team_data_filtered |>
+  select(year, team, win_loss_perc)
+```
+
+```{r}
+#| label: summarize-attendance
+
+attendance_summary <- attendance_selected |>
+  mutate(team = paste(team, team_name)) |>
+  group_by(year, team) |>
+  summarise(
+    home_attendance = first(home),
+    .groups = "drop"
+  )
+
+nrow(attendance_summary)
+```
+
+```{r}
+#| label: join-team-data
+
+nrow(attendance_summary)
+nrow(team_data_selected)
+
+nfl_clean <- attendance_summary |>
+  left_join(
+    team_data_selected,
+    by = c("year", "team")
+  )
+
+nrow(nfl_clean)
+
+glimpse(nfl_clean)
+```
+
+```{r}
+#| label: check-clean-data
+
+nfl_clean |>
+  summarise(
+    rows = n(),
+    seasons = n_distinct(year),
+    teams = n_distinct(team),
+    missing_attendance = sum(is.na(home_attendance)),
+    missing_win_pct = sum(is.na(win_loss_perc))
+  )
+
+anyDuplicated(nfl_clean[c("year", "team")])
+```
+write_csv(nfl_clean, "data/clean/nfl_clean.csv")
+
+

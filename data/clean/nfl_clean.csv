@@ -1,0 +1,545 @@
+year,team,home_attendance,win_loss_perc
+2003,Arizona Cardinals,288499,0.25
+2003,Atlanta Falcons,563676,0.313
+2003,Baltimore Ravens,556634,0.625
+2003,Buffalo Bills,584122,0.375
+2003,Carolina Panthers,582566,0.688
+2003,Chicago Bears,479585,0.438
+2003,Cincinnati Bengals,479488,0.5
+2003,Cleveland Browns,585564,0.313
+2003,Dallas Cowboys,511224,0.625
+2003,Denver Broncos,607167,0.625
+2003,Detroit Lions,490442,0.313
+2003,Green Bay Packers,562819,0.625
+2003,Houston Texans,563748,0.313
+2003,Indianapolis Colts,454138,0.75
+2003,Jacksonville Jaguars,428072,0.313
+2003,Kansas City Chiefs,627840,0.813
+2003,Miami Dolphins,587787,0.625
+2003,Minnesota Vikings,513437,0.563
+2003,New England Patriots,547488,0.875
+2003,New Orleans Saints,548894,0.5
+2003,New York Giants,628960,0.25
+2003,New York Jets,622255,0.375
+2003,Oakland Raiders,440063,0.25
+2003,Philadelphia Eagles,544349,0.75
+2003,Pittsburgh Steelers,477584,0.375
+2003,San Diego Chargers,492165,0.25
+2003,San Francisco 49ers,540644,0.438
+2003,Seattle Seahawks,512150,0.625
+2003,St. Louis Rams,528456,0.75
+2003,Tampa Bay Buccaneers,524352,0.438
+2003,Tennessee Titans,550472,0.75
+2003,Washington Redskins,643997,0.313
+2004,Arizona Cardinals,300267,0.375
+2004,Atlanta Falcons,564769,0.688
+2004,Baltimore Ravens,558594,0.563
+2004,Buffalo Bills,574399,0.563
+2004,Carolina Panthers,586259,0.438
+2004,Chicago Bears,495706,0.313
+2004,Cincinnati Bengals,524248,0.5
+2004,Cleveland Browns,584840,0.25
+2004,Dallas Cowboys,510892,0.375
+2004,Denver Broncos,601031,0.625
+2004,Detroit Lions,499162,0.375
+2004,Green Bay Packers,564400,0.625
+2004,Houston Texans,565192,0.438
+2004,Indianapolis Colts,456791,0.75
+2004,Jacksonville Jaguars,555464,0.563
+2004,Kansas City Chiefs,623010,0.438
+2004,Miami Dolphins,580808,0.25
+2004,Minnesota Vikings,512969,0.5
+2004,New England Patriots,550048,0.875
+2004,New Orleans Saints,513178,0.5
+2004,New York Giants,629874,0.375
+2004,New York Jets,623181,0.625
+2004,Oakland Raiders,405936,0.313
+2004,Philadelphia Eagles,540870,0.813
+2004,Pittsburgh Steelers,507385,0.938
+2004,San Diego Chargers,485462,0.75
+2004,San Francisco 49ers,518271,0.125
+2004,Seattle Seahawks,533436,0.563
+2004,St. Louis Rams,527384,0.5
+2004,Tampa Bay Buccaneers,522720,0.313
+2004,Tennessee Titans,551210,0.313
+2004,Washington Redskins,702670,0.375
+2005,Arizona Cardinals,401035,0.313
+2005,Atlanta Falcons,565106,0.5
+2005,Baltimore Ravens,563076,0.375
+2005,Buffalo Bills,575248,0.313
+2005,Carolina Panthers,587700,0.688
+2005,Chicago Bears,496965,0.688
+2005,Cincinnati Bengals,526469,0.688
+2005,Cleveland Browns,578330,0.375
+2005,Dallas Cowboys,505258,0.563
+2005,Denver Broncos,608790,0.813
+2005,Detroit Lions,492580,0.313
+2005,Green Bay Packers,562419,0.25
+2005,Houston Texans,562397,0.125
+2005,Indianapolis Colts,457373,0.875
+2005,Jacksonville Jaguars,525519,0.75
+2005,Kansas City Chiefs,623325,0.625
+2005,Miami Dolphins,575256,0.563
+2005,Minnesota Vikings,511960,0.563
+2005,New England Patriots,550048,0.625
+2005,New Orleans Saints,417270,0.188
+2005,New York Giants,628519,0.688
+2005,New York Jets,619958,0.25
+2005,Oakland Raiders,418450,0.25
+2005,Philadelphia Eagles,541393,0.375
+2005,Pittsburgh Steelers,507434,0.688
+2005,San Diego Chargers,529916,0.563
+2005,San Francisco 49ers,523426,0.25
+2005,Seattle Seahawks,532954,0.813
+2005,St. Louis Rams,523685,0.375
+2005,Tampa Bay Buccaneers,521741,0.688
+2005,Tennessee Titans,553192,0.25
+2005,Washington Redskins,716999,0.625
+2006,Arizona Cardinals,508829,0.313
+2006,Atlanta Falcons,563462,0.438
+2006,Baltimore Ravens,566547,0.813
+2006,Buffalo Bills,541169,0.438
+2006,Carolina Panthers,588537,0.5
+2006,Chicago Bears,497786,0.813
+2006,Cincinnati Bengals,527870,0.5
+2006,Cleveland Browns,578672,0.25
+2006,Dallas Cowboys,506308,0.563
+2006,Denver Broncos,610782,0.563
+2006,Detroit Lions,487116,0.188
+2006,Green Bay Packers,565749,0.5
+2006,Houston Texans,561469,0.375
+2006,Indianapolis Colts,457154,0.75
+2006,Jacksonville Jaguars,534866,0.5
+2006,Kansas City Chiefs,623275,0.563
+2006,Miami Dolphins,585973,0.375
+2006,Minnesota Vikings,509743,0.375
+2006,New England Patriots,550048,0.75
+2006,New Orleans Saints,550470,0.625
+2006,New York Giants,628910,0.5
+2006,New York Jets,618575,0.625
+2006,Oakland Raiders,467964,0.125
+2006,Philadelphia Eagles,553794,0.625
+2006,Pittsburgh Steelers,499461,0.5
+2006,San Diego Chargers,531031,0.875
+2006,San Francisco 49ers,545207,0.438
+2006,Seattle Seahawks,543820,0.563
+2006,St. Louis Rams,522610,0.5
+2006,Tampa Bay Buccaneers,524661,0.25
+2006,Tennessee Titans,553144,0.5
+2006,Washington Redskins,701049,0.313
+2007,Arizona Cardinals,516646,0.5
+2007,Atlanta Falcons,547167,0.25
+2007,Baltimore Ravens,569226,0.313
+2007,Buffalo Bills,568437,0.438
+2007,Carolina Panthers,587221,0.438
+2007,Chicago Bears,497267,0.438
+2007,Cincinnati Bengals,526320,0.438
+2007,Cleveland Browns,584006,0.625
+2007,Dallas Cowboys,508278,0.813
+2007,Denver Broncos,612893,0.438
+2007,Detroit Lions,490436,0.438
+2007,Green Bay Packers,566443,0.813
+2007,Houston Texans,564159,0.5
+2007,Indianapolis Colts,458437,0.813
+2007,Jacksonville Jaguars,522410,0.688
+2007,Kansas City Chiefs,614217,0.25
+2007,Miami Dolphins,577835,0.063
+2007,Minnesota Vikings,506046,0.5
+2007,New England Patriots,550048,1
+2007,New Orleans Saints,560036,0.438
+2007,New York Giants,629848,0.625
+2007,New York Jets,616855,0.25
+2007,Oakland Raiders,472876,0.25
+2007,Philadelphia Eagles,545357,0.5
+2007,Pittsburgh Steelers,496675,0.625
+2007,San Diego Chargers,524019,0.688
+2007,San Francisco 49ers,544226,0.313
+2007,Seattle Seahawks,545551,0.625
+2007,St. Louis Rams,514354,0.188
+2007,Tampa Bay Buccaneers,522530,0.563
+2007,Tennessee Titans,553144,0.625
+2007,Washington Redskins,704722,0.563
+2008,Arizona Cardinals,512775,0.563
+2008,Atlanta Falcons,502813,0.688
+2008,Baltimore Ravens,570152,0.688
+2008,Buffalo Bills,551969,0.438
+2008,Carolina Panthers,585684,0.75
+2008,Chicago Bears,496276,0.563
+2008,Cincinnati Bengals,516663,0.281
+2008,Cleveland Browns,582230,0.25
+2008,Dallas Cowboys,506944,0.563
+2008,Denver Broncos,604074,0.5
+2008,Detroit Lions,435979,0
+2008,Green Bay Packers,565460,0.375
+2008,Houston Texans,563364,0.5
+2008,Indianapolis Colts,531026,0.75
+2008,Jacksonville Jaguars,521338,0.313
+2008,Kansas City Chiefs,592622,0.125
+2008,Miami Dolphins,523919,0.688
+2008,Minnesota Vikings,506136,0.625
+2008,New England Patriots,550048,0.688
+2008,New Orleans Saints,573876,0.5
+2008,New York Giants,632554,0.75
+2008,New York Jets,627858,0.563
+2008,Oakland Raiders,462800,0.313
+2008,Philadelphia Eagles,553152,0.594
+2008,Pittsburgh Steelers,503125,0.75
+2008,San Diego Chargers,545107,0.5
+2008,San Francisco 49ers,540103,0.438
+2008,Seattle Seahawks,543965,0.25
+2008,St. Louis Rams,479843,0.125
+2008,Tampa Bay Buccaneers,516088,0.563
+2008,Tennessee Titans,553144,0.813
+2008,Washington Redskins,708835,0.5
+2009,Arizona Cardinals,505143,0.625
+2009,Atlanta Falcons,545389,0.563
+2009,Baltimore Ravens,568660,0.563
+2009,Buffalo Bills,542465,0.375
+2009,Carolina Panthers,586314,0.5
+2009,Chicago Bears,498000,0.438
+2009,Cincinnati Bengals,512032,0.625
+2009,Cleveland Browns,551110,0.313
+2009,Dallas Cowboys,718055,0.688
+2009,Denver Broncos,600928,0.5
+2009,Detroit Lions,395162,0.125
+2009,Green Bay Packers,565666,0.688
+2009,Houston Texans,564864,0.563
+2009,Indianapolis Colts,532398,0.875
+2009,Jacksonville Jaguars,397214,0.438
+2009,Kansas City Chiefs,540114,0.25
+2009,Miami Dolphins,540342,0.438
+2009,Minnesota Vikings,510203,0.75
+2009,New England Patriots,550048,0.625
+2009,New Orleans Saints,560840,0.813
+2009,New York Giants,629615,0.5
+2009,New York Jets,616420,0.563
+2009,Oakland Raiders,354276,0.313
+2009,Philadelphia Eagles,553152,0.688
+2009,Pittsburgh Steelers,507882,0.563
+2009,San Diego Chargers,540345,0.813
+2009,San Francisco 49ers,557856,0.5
+2009,Seattle Seahawks,539141,0.313
+2009,St. Louis Rams,441901,0.063
+2009,Tampa Bay Buccaneers,525194,0.188
+2009,Tennessee Titans,553144,0.5
+2009,Washington Redskins,678352,0.25
+2010,Arizona Cardinals,502197,0.313
+2010,Atlanta Falcons,542800,0.813
+2010,Baltimore Ravens,569817,0.75
+2010,Buffalo Bills,493112,0.25
+2010,Carolina Panthers,580965,0.125
+2010,Chicago Bears,497561,0.688
+2010,Cincinnati Bengals,482917,0.25
+2010,Cleveland Browns,528933,0.313
+2010,Dallas Cowboys,696377,0.375
+2010,Denver Broncos,599264,0.25
+2010,Detroit Lions,450286,0.375
+2010,Green Bay Packers,566362,0.625
+2010,Houston Texans,568643,0.375
+2010,Indianapolis Colts,535802,0.625
+2010,Jacksonville Jaguars,504262,0.5
+2010,Kansas City Chiefs,541380,0.625
+2010,Miami Dolphins,541959,0.438
+2010,Minnesota Vikings,470009,0.375
+2010,New England Patriots,550048,0.875
+2010,New Orleans Saints,560304,0.688
+2010,New York Giants,631156,0.625
+2010,New York Jets,628768,0.688
+2010,Oakland Raiders,371448,0.5
+2010,Philadelphia Eagles,553152,0.625
+2010,Pittsburgh Steelers,504669,0.75
+2010,San Diego Chargers,524241,0.563
+2010,San Francisco 49ers,572065,0.375
+2010,Seattle Seahawks,535942,0.438
+2010,St. Louis Rams,423383,0.438
+2010,Tampa Bay Buccaneers,394513,0.625
+2010,Tennessee Titans,553144,0.375
+2010,Washington Redskins,665380,0.375
+2011,Arizona Cardinals,489455,0.5
+2011,Atlanta Falcons,551892,0.625
+2011,Baltimore Ravens,569792,0.75
+2011,Buffalo Bills,490443,0.375
+2011,Carolina Panthers,578342,0.375
+2011,Chicago Bears,497166,0.5
+2011,Cincinnati Bengals,394009,0.563
+2011,Cleveland Browns,526874,0.25
+2011,Dallas Cowboys,684096,0.5
+2011,Denver Broncos,602618,0.5
+2011,Detroit Lions,509940,0.625
+2011,Green Bay Packers,564097,0.938
+2011,Houston Texans,571969,0.625
+2011,Indianapolis Colts,518627,0.125
+2011,Jacksonville Jaguars,498655,0.313
+2011,Kansas City Chiefs,576659,0.438
+2011,Miami Dolphins,487089,0.375
+2011,Minnesota Vikings,502529,0.188
+2011,New England Patriots,550048,0.813
+2011,New Orleans Saints,584335,0.813
+2011,New York Giants,635800,0.563
+2011,New York Jets,631888,0.5
+2011,Oakland Raiders,473938,0.5
+2011,Philadelphia Eagles,553152,0.5
+2011,Pittsburgh Steelers,504279,0.75
+2011,San Diego Chargers,523143,0.5
+2011,San Francisco 49ers,557856,0.813
+2011,Seattle Seahawks,531311,0.438
+2011,St. Louis Rams,451153,0.125
+2011,Tampa Bay Buccaneers,473281,0.25
+2011,Tennessee Titans,553144,0.563
+2011,Washington Redskins,615368,0.313
+2012,Arizona Cardinals,487125,0.313
+2012,Atlanta Falcons,560773,0.813
+2012,Baltimore Ravens,570229,0.625
+2012,Buffalo Bills,495423,0.375
+2012,Carolina Panthers,586347,0.438
+2012,Chicago Bears,498633,0.625
+2012,Cincinnati Bengals,489504,0.625
+2012,Cleveland Browns,533058,0.313
+2012,Dallas Cowboys,708249,0.5
+2012,Denver Broncos,613062,0.813
+2012,Detroit Lions,510158,0.25
+2012,Green Bay Packers,564062,0.688
+2012,Houston Texans,573321,0.75
+2012,Indianapolis Colts,521518,0.688
+2012,Jacksonville Jaguars,519872,0.125
+2012,Kansas City Chiefs,548070,0.125
+2012,Miami Dolphins,459033,0.438
+2012,Minnesota Vikings,485802,0.625
+2012,New England Patriots,550044,0.75
+2012,New Orleans Saints,583107,0.438
+2012,New York Giants,643964,0.563
+2012,New York Jets,632704,0.375
+2012,Oakland Raiders,433732,0.25
+2012,Philadelphia Eagles,553152,0.25
+2012,Pittsburgh Steelers,489135,0.5
+2012,San Diego Chargers,479716,0.438
+2012,San Francisco 49ers,557856,0.719
+2012,Seattle Seahawks,543570,0.688
+2012,St. Louis Rams,480929,0.469
+2012,Tampa Bay Buccaneers,440819,0.438
+2012,Tennessee Titans,553144,0.375
+2012,Washington Redskins,637236,0.625
+2013,Arizona Cardinals,488271,0.625
+2013,Atlanta Falcons,561795,0.25
+2013,Baltimore Ravens,569084,0.5
+2013,Buffalo Bills,502842,0.375
+2013,Carolina Panthers,587544,0.75
+2013,Chicago Bears,498864,0.5
+2013,Cincinnati Bengals,506377,0.688
+2013,Cleveland Browns,569939,0.25
+2013,Dallas Cowboys,704345,0.5
+2013,Denver Broncos,614977,0.813
+2013,Detroit Lions,510369,0.438
+2013,Green Bay Packers,623577,0.531
+2013,Houston Texans,573271,0.125
+2013,Indianapolis Colts,527606,0.688
+2013,Jacksonville Jaguars,503140,0.25
+2013,Kansas City Chiefs,602877,0.688
+2013,Miami Dolphins,514553,0.5
+2013,Minnesota Vikings,531653,0.344
+2013,New England Patriots,550048,0.75
+2013,New Orleans Saints,583210,0.688
+2013,New York Giants,641184,0.438
+2013,New York Jets,615656,0.5
+2013,Oakland Raiders,403556,0.25
+2013,Philadelphia Eagles,553152,0.625
+2013,Pittsburgh Steelers,458489,0.5
+2013,San Diego Chargers,513641,0.563
+2013,San Francisco 49ers,557856,0.75
+2013,Seattle Seahawks,545577,0.813
+2013,St. Louis Rams,455657,0.438
+2013,Tampa Bay Buccaneers,470548,0.25
+2013,Tennessee Titans,553144,0.438
+2013,Washington Redskins,617767,0.188
+2014,Arizona Cardinals,495835,0.688
+2014,Atlanta Falcons,577047,0.375
+2014,Baltimore Ravens,568353,0.625
+2014,Buffalo Bills,540180,0.563
+2014,Carolina Panthers,588861,0.469
+2014,Chicago Bears,493449,0.313
+2014,Cincinnati Bengals,485628,0.656
+2014,Cleveland Browns,539400,0.438
+2014,Dallas Cowboys,720558,0.75
+2014,Denver Broncos,615517,0.75
+2014,Detroit Lions,504198,0.688
+2014,Green Bay Packers,625114,0.75
+2014,Houston Texans,574132,0.563
+2014,Indianapolis Colts,523004,0.688
+2014,Jacksonville Jaguars,524335,0.188
+2014,Kansas City Chiefs,599743,0.563
+2014,Miami Dolphins,560280,0.5
+2014,Minnesota Vikings,417906,0.438
+2014,New England Patriots,550048,0.75
+2014,New Orleans Saints,584900,0.438
+2014,New York Giants,631738,0.375
+2014,New York Jets,625280,0.25
+2014,Oakland Raiders,459333,0.188
+2014,Philadelphia Eagles,556768,0.625
+2014,Pittsburgh Steelers,497811,0.688
+2014,San Diego Chargers,523457,0.563
+2014,San Francisco 49ers,566192,0.5
+2014,Seattle Seahawks,547298,0.75
+2014,St. Louis Rams,456146,0.375
+2014,Tampa Bay Buccaneers,477273,0.125
+2014,Tennessee Titans,553144,0.125
+2014,Washington Redskins,623715,0.25
+2015,Arizona Cardinals,513487,0.813
+2015,Atlanta Falcons,562845,0.5
+2015,Baltimore Ravens,568018,0.313
+2015,Buffalo Bills,559047,0.5
+2015,Carolina Panthers,592454,0.938
+2015,Chicago Bears,496287,0.375
+2015,Cincinnati Bengals,491118,0.75
+2015,Cleveland Browns,529488,0.188
+2015,Dallas Cowboys,731672,0.25
+2015,Denver Broncos,615381,0.75
+2015,Detroit Lions,490782,0.438
+2015,Green Bay Packers,627308,0.625
+2015,Houston Texans,574159,0.563
+2015,Indianapolis Colts,528381,0.5
+2015,Jacksonville Jaguars,514268,0.313
+2015,Kansas City Chiefs,602228,0.688
+2015,Miami Dolphins,537548,0.375
+2015,Minnesota Vikings,419440,0.688
+2015,New England Patriots,534632,0.75
+2015,New Orleans Saints,584305,0.438
+2015,New York Giants,632011,0.375
+2015,New York Jets,625280,0.625
+2015,Oakland Raiders,436397,0.438
+2015,Philadelphia Eagles,555868,0.438
+2015,Pittsburgh Steelers,514854,0.625
+2015,San Diego Chargers,534180,0.25
+2015,San Francisco 49ers,566092,0.313
+2015,Seattle Seahawks,552162,0.625
+2015,St. Louis Rams,419220,0.438
+2015,Tampa Bay Buccaneers,492460,0.375
+2015,Tennessee Titans,498435,0.188
+2015,Washington Redskins,609672,0.563
+2016,Arizona Cardinals,518652,0.469
+2016,Atlanta Falcons,559998,0.688
+2016,Baltimore Ravens,568823,0.5
+2016,Buffalo Bills,548073,0.438
+2016,Carolina Panthers,590343,0.375
+2016,Chicago Bears,482951,0.188
+2016,Cincinnati Bengals,508071,0.406
+2016,Cleveland Browns,514489,0.063
+2016,Dallas Cowboys,740318,0.813
+2016,Denver Broncos,614193,0.563
+2016,Detroit Lions,486342,0.563
+2016,Green Bay Packers,625727,0.625
+2016,Houston Texans,574947,0.563
+2016,Indianapolis Colts,524393,0.5
+2016,Jacksonville Jaguars,517172,0.188
+2016,Kansas City Chiefs,586624,0.75
+2016,Los Angeles Rams,665318,0.25
+2016,Miami Dolphins,524101,0.625
+2016,Minnesota Vikings,534289,0.5
+2016,New England Patriots,534632,0.875
+2016,New Orleans Saints,584876,0.438
+2016,New York Giants,630315,0.688
+2016,New York Jets,625280,0.313
+2016,Oakland Raiders,458561,0.75
+2016,Philadelphia Eagles,556768,0.438
+2016,Pittsburgh Steelers,514503,0.688
+2016,San Diego Chargers,456197,0.313
+2016,San Francisco 49ers,561424,0.125
+2016,Seattle Seahawks,552588,0.656
+2016,Tampa Bay Buccaneers,484998,0.563
+2016,Tennessee Titans,517273,0.563
+2016,Washington Redskins,626432,0.531
+2017,Arizona Cardinals,513741,0.5
+2017,Atlanta Falcons,575681,0.625
+2017,Baltimore Ravens,564709,0.563
+2017,Buffalo Bills,534200,0.563
+2017,Carolina Panthers,588942,0.688
+2017,Chicago Bears,488137,0.313
+2017,Cincinnati Bengals,425937,0.438
+2017,Cleveland Browns,511060,0
+2017,Dallas Cowboys,741775,0.563
+2017,Denver Broncos,610846,0.313
+2017,Detroit Lions,513100,0.563
+2017,Green Bay Packers,624742,0.438
+2017,Houston Texans,574197,0.25
+2017,Indianapolis Colts,507525,0.25
+2017,Jacksonville Jaguars,514427,0.625
+2017,Kansas City Chiefs,592851,0.625
+2017,Los Angeles Chargers,202687,0.563
+2017,Los Angeles Rams,507136,0.688
+2017,Miami Dolphins,541022,0.375
+2017,Minnesota Vikings,533769,0.813
+2017,New England Patriots,527024,0.813
+2017,New Orleans Saints,585113,0.688
+2017,New York Giants,617434,0.188
+2017,New York Jets,620496,0.313
+2017,Oakland Raiders,461137,0.375
+2017,Philadelphia Eagles,556768,0.813
+2017,Pittsburgh Steelers,499768,0.813
+2017,San Francisco 49ers,561155,0.375
+2017,Seattle Seahawks,551809,0.563
+2017,Tampa Bay Buccaneers,479618,0.313
+2017,Tennessee Titans,525214,0.563
+2017,Washington Redskins,601405,0.438
+2018,Arizona Cardinals,496111,0.188
+2018,Atlanta Falcons,583184,0.438
+2018,Baltimore Ravens,563451,0.625
+2018,Buffalo Bills,519695,0.375
+2018,Carolina Panthers,590182,0.438
+2018,Chicago Bears,490750,0.75
+2018,Cincinnati Bengals,406028,0.375
+2018,Cleveland Browns,526122,0.469
+2018,Dallas Cowboys,732958,0.625
+2018,Denver Broncos,611571,0.375
+2018,Detroit Lions,502061,0.375
+2018,Green Bay Packers,622677,0.406
+2018,Houston Texans,574439,0.688
+2018,Indianapolis Colts,473598,0.625
+2018,Jacksonville Jaguars,552589,0.313
+2018,Kansas City Chiefs,607780,0.75
+2018,Los Angeles Chargers,262145,0.75
+2018,Los Angeles Rams,579439,0.813
+2018,Miami Dolphins,524480,0.438
+2018,Minnesota Vikings,534491,0.531
+2018,New England Patriots,527024,0.688
+2018,New Orleans Saints,584411,0.813
+2018,New York Giants,615525,0.313
+2018,New York Jets,623856,0.25
+2018,Oakland Raiders,463353,0.25
+2018,Philadelphia Eagles,557568,0.563
+2018,Pittsburgh Steelers,507651,0.594
+2018,San Francisco 49ers,553190,0.25
+2018,Seattle Seahawks,552009,0.625
+2018,Tampa Bay Buccaneers,434855,0.313
+2018,Tennessee Titans,516161,0.563
+2018,Washington Redskins,488227,0.438
+2019,Arizona Cardinals,490586,0.344
+2019,Atlanta Falcons,572811,0.438
+2019,Baltimore Ravens,565020,0.875
+2019,Buffalo Bills,550713,0.625
+2019,Carolina Panthers,577765,0.313
+2019,Chicago Bears,495332,0.5
+2019,Cincinnati Bengals,377432,0.125
+2019,Cleveland Browns,539448,0.375
+2019,Dallas Cowboys,727432,0.5
+2019,Denver Broncos,607497,0.438
+2019,Detroit Lions,490737,0.219
+2019,Green Bay Packers,622762,0.813
+2019,Houston Texans,574345,0.625
+2019,Indianapolis Colts,488886,0.438
+2019,Jacksonville Jaguars,504686,0.375
+2019,Kansas City Chiefs,587723,0.75
+2019,Los Angeles Chargers,254007,0.313
+2019,Los Angeles Rams,582325,0.563
+2019,Miami Dolphins,504540,0.313
+2019,Minnesota Vikings,534794,0.625
+2019,New England Patriots,527024,0.75
+2019,New Orleans Saints,584660,0.813
+2019,New York Giants,597316,0.25
+2019,New York Jets,628184,0.438
+2019,Oakland Raiders,428311,0.438
+2019,Philadelphia Eagles,558268,0.563
+2019,Pittsburgh Steelers,497896,0.5
+2019,San Francisco 49ers,562443,0.813
+2019,Seattle Seahawks,551927,0.688
+2019,Tampa Bay Buccaneers,415189,0.438
+2019,Tennessee Titans,516074,0.563
+2019,Washington Redskins,523906,0.188
