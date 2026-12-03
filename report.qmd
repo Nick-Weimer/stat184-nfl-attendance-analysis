@@ -111,6 +111,61 @@ nfl_clean |>
 
 anyDuplicated(nfl_clean[c("year", "team")])
 ```
-write_csv(nfl_clean, "data/clean/nfl_clean.csv")
 
+```{r}
+write_csv(nfl_clean, "data/clean/nfl_clean.csv")
+```
+
+## Graphics
+
+### Winning Percentage vs. Home Attendance
+
+The following scatterplot examines the relationship between
+NFL team winning percentages and total home attendance from
+2003 through 2019.
+
+
+```{r}
+#| label: fig-win-attendance
+#| fig-cap: "Relationship between NFL team winning percentage and total home attendance (2003–2019). The blue line represents the fitted linear regression."
+#| fig-alt: "Scatterplot of NFL team winning percentage against total home attendance, showing a weak positive linear relationship."
+#| fig-width: 9
+#| fig-height: 5.5
+
+correlation <- cor(
+  nfl_clean$win_loss_perc,
+  nfl_clean$home_attendance,
+  method = "pearson"
+)
+
+cor_label <- paste0("r = ", round(correlation, 3))
+
+ggplot(nfl_clean, aes(
+  x = win_loss_perc,
+  y = home_attendance
+)) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(method = "lm") +
+  annotate(
+    "label",
+    x = -Inf,
+    y = Inf,
+    label = cor_label,
+    hjust = -0.1,
+    vjust = 1.5,
+    size = 5
+  ) +
+  scale_x_continuous(
+    labels = scales::label_percent()
+  ) +
+  scale_y_continuous(
+    labels = scales::label_comma()
+  ) +
+  labs(
+    title = "Winning Percentage vs. Home Attendance (2003–2019)",
+    x = "Winning Percentage",
+    y = "Total Home Attendance"
+  ) +
+  theme_minimal()
+```
 
