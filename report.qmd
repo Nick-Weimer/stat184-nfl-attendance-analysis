@@ -1,6 +1,6 @@
 ---
 title: "NFL Attendance vs. Team Winning Percentage"
-author: "Dylan Bonasera, Elijah Grandas, Nick Manone, Nick Weimer"
+author: "Dylan Bonasera, Elijah Grandas, Nick Mannone, Nick Weimer"
 date: today
 format:
   html:
