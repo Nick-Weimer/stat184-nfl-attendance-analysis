@@ -116,6 +116,44 @@ anyDuplicated(nfl_clean[c("year", "team")])
 write_csv(nfl_clean, "data/clean/nfl_clean.csv")
 ```
 
+## Exploring
+
+```{r}
+# Summarizes the center and spread of a numeric variable
+summarize_variable <- function(values) 
+  tibble(
+    n = sum(!is.na(values)),
+    mean = mean(values, na.rm = TRUE),
+    median = median(values, na.rm = TRUE),
+    sd = sd(values, na.rm = TRUE),
+    minimum = min(values, na.rm = TRUE),
+    maximum = max(values, na.rm = TRUE)
+  )
+```
+
+
+```{r}
+#| label: tbl-summary-statistics
+#| tbl-cap: "Summary statistics for NFL winning percentage and home attendance."
+
+summary_statistics <- bind_rows(
+  "Winning percentage (%)" =
+    summarize_variable(nfl_clean$win_loss_perc * 100),
+  "Total home attendance" =
+    summarize_variable(nfl_clean$home_attendance),
+  .id = "Variable"
+)
+
+knitr::kable(
+  summary_statistics,
+  digits = 2,
+  col.names = c(
+    "Variable", "N", "Mean", "Median",
+    "SD", "Minimum", "Maximum"
+  )
+)
+```
+
 ## Graphics
 
 ### Winning Percentage vs. Home Attendance
