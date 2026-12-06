@@ -118,6 +118,8 @@ write_csv(nfl_clean, "data/clean/nfl_clean.csv")
 
 ## Exploring
 
+Next we calculate the Median, Mean, Standard Deviation, Minimum, and Maximum.
+
 ```{r}
 # Summarizes the center and spread of a numeric variable
 summarize_variable <- function(values) 
@@ -207,3 +209,28 @@ ggplot(nfl_clean, aes(
   theme_minimal()
 ```
 
+## Distribution of Home Attendance over the years. 
+
+The following shows a left-skewed distribution, with most home attendance being in between 400,000 and 600,000.
+
+```{r}
+#| label: fig-attendance-distribution
+#| fig-cap: "Distribution of total NFL home attendance from 2003 to 2019."
+#| fig-alt: "Histogram showing the distribution of regular season NFL home attendance."
+
+ggplot(nfl_clean, aes(x = home_attendance)) +
+  geom_histogram(
+    bins = 25,
+    fill = "blue",
+    color = "white"
+  ) +
+  scale_x_continuous(
+    labels = scales::label_comma()
+  ) +
+  labs(
+    title = "Distribution of NFL Home Attendance",
+    x = "Total Home Attendance per Season",
+    y = "Number of Team-Seasons"
+  ) +
+  theme_minimal()
+```
