@@ -211,7 +211,7 @@ ggplot(nfl_clean, aes(
 
 ## Distribution of Home Attendance over the years. 
 
-The following shows a left-skewed distribution, with most home attendance being in between 400,000 and 600,000.
+The histogram of total home attendance is left-skewed, with most observations concentrated between approximately 500,000 and 600,000 spectators per season. There are several unusual low attendance values that contribute to the longer left tail. Differences in stadium capacity, team popularity, and other factors may help explain the variation in attendance across teams.
 
 ```{r}
 #| label: fig-attendance-distribution
