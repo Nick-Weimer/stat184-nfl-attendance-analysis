@@ -58,7 +58,7 @@ The overlapping period is 2003–2019 for the first wrangled dataset and 2003-20
 - Distribution of QB rating (Histogram).
 
 ## Statistical Analysis
-Null hypothesis (H0): There is no linear correlation between team winning percentage and home attendance (rho = 0).
+Null hypothesis (H0): There is no linear correlation between either team winning percentage or quarterback rating and home attendance (rho = 0).
 
 Alternative hypothesis (H1): There is a nonzero linear correlation (rho != 0).
 
