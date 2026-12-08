@@ -234,3 +234,10 @@ ggplot(nfl_clean, aes(x = home_attendance)) +
   ) +
   theme_minimal()
 ```
+
+
+## AI Use
+
+ChatGPT was used to assist with organizing the report, developing a custom summary statistics function, creating visualizations, troubleshooting R code, and reviewing the project requirements. Group members reviewed the AI-generated suggestions and were responsible for verifying the code, statistical results, and interpretations.
+
+Additional documentation of AI usage can be found in our [AI Use Log](ai-log.md).
