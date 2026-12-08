@@ -12,6 +12,7 @@ This project investigates the relationship between NFL team winning percentages 
 
 ## Research Question
 Is there a significant correlation between NFL teams' winning percentages and their home-game attendance rates?
+Is there a significant correlation between players' quarterback ratings and their respective teams' home-game attendance rates?
 
 ## Datasets
 1. NFL Stadium Attendance Dataset
