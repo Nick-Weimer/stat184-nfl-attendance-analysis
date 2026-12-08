@@ -8,7 +8,7 @@
 - Nick Weimer
 
 ## Project Overview
-This project investigates the relationship between NFL team winning percentages and home-game attendance. Our goal is to determine whether more successful NFL teams consistently attract higher attendance and whether there is a statistically significant correlation between team performance and fan attendance.
+This project investigates the relationship between NFL team winning percentages and home-game attendance as well as QB rating. Our goal is to determine whether more successful NFL teams consistently attract higher attendance, whether QB rating attracts higher attendance, and if there is a statistically significant correlation between team performance and fan attendance.
 
 ## Research Question
 Is there a significant correlation between NFL teams' winning percentages and their home-game attendance rates?
@@ -43,19 +43,19 @@ Is there a significant correlation between NFL teams' winning percentages and th
    - Includes team-level performance statistics and winning percentages.
    - License: Public Domain
 
-The overlapping period is 2003–2023.
+The overlapping period is 2003–2019 for the first wrangled dataset and 2003-2023 for the second wrangled dataset.
 
 ## Project Plan
-1. Import both datasets into R.
+1. Import all datasets into R.
 2. Clean and standardize team names, seasons, and relevant variables.
-3. Join the datasets by team and season.
-4. Calculate season-level home attendance metrics and summarize winning percentages.
+3. Join the datasets by team and season for our first cleaned dataset.
+4. Calculate season-level home attendance metrics and summarize winning percentages and QB ratings.
 5. Explore the relationship through tables, graphics, and statistical inference.
 
 ## Planned Visualizations
-- Distribution of home-game attendance rates.
+- Distribution of home-game attendance rates (Histogram).
 - Scatterplot of team winning percentage versus attendance, with a fitted regression line.
-- Team-by-season heatmaps comparing attendance and winning percentages.
+- Distribution of QB rating (Histogram).
 
 ## Statistical Analysis
 Null hypothesis (H0): There is no linear correlation between team winning percentage and home attendance (rho = 0).
