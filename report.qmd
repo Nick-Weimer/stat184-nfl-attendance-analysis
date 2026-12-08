@@ -211,30 +211,22 @@ ggplot(nfl_clean, aes(
 
 ## Distribution of Home Attendance over the years. 
 
-The histogram of total home attendance is left-skewed, with most observations concentrated between approximately 500,000 and 600,000 spectators per season. There are several unusual low attendance values that contribute to the longer left tail. Differences in stadium capacity, team popularity, and other factors may help explain the variation in attendance across teams.
+The following shows a line graph of the total home attendance per year from 2003-2019. We can see a very stable pattern in the lines, with the
+center of the data mostly being in between 500,000 and 600,000 total. However, in the last 3 years, we can see the range of the attendance increasing, largely due to teams with small stadiums and poor team performance. The Chargers had the lowest through those years, as they were in process of building a new stadium, so they were relocated to a smaller stadium. 
 
+#| label: fig-attendance-over-time
 ```{r}
-#| label: fig-attendance-distribution
-#| fig-cap: "Distribution of total NFL home attendance from 2003 to 2019."
-#| fig-alt: "Histogram showing the distribution of regular season NFL home attendance."
-
-ggplot(nfl_clean, aes(x = home_attendance)) +
-  geom_histogram(
-    bins = 25,
-    fill = "blue",
-    color = "white"
-  ) +
-  scale_x_continuous(
-    labels = scales::label_comma()
-  ) +
+ggplot(nfl_clean, aes(x = year, y = home_attendance)) +
+  geom_line(color = "blue", linewidth = 1) +
+  geom_point(color = "blue") +
+  scale_y_continuous(labels = scales::label_comma()) +
   labs(
-    title = "Distribution of NFL Home Attendance",
-    x = "Total Home Attendance per Season",
-    y = "Number of Team-Seasons"
+    title = "Total NFL Attendance Over Time",
+    x = "Year",
+    y = "Total NFL Attendance"
   ) +
   theme_minimal()
 ```
-
 
 ## AI Use
 
