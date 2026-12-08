@@ -22,28 +22,30 @@ Is there a significant correlation between players' quarterback ratings and thei
    - Includes: NFL attendance by team, season, and week.
    - License: Listed as "other" on Kaggle
 2. ESPN NFL Stadium Attendance Dataset
-   - Sources:https://www.espn.com/nfl/attendance/_/year/2019
-            https://www.espn.com/nfl/attendance/_/year/2020
-            https://www.espn.com/nfl/attendance/_/year/2021
-            https://www.espn.com/nfl/attendance/_/year/2022
-            https://www.espn.com/nfl/attendance/_/year/2023
+   - Sources:
+   - https://www.espn.com/nfl/attendance/_/year/2019
+   - https://www.espn.com/nfl/attendance/_/year/2020
+   - https://www.espn.com/nfl/attendance/_/year/2021
+   - https://www.espn.com/nfl/attendance/_/year/2022
+   - https://www.espn.com/nfl/attendance/_/year/2023
    - Years: 2019-2023
    - Includes: Average NFL attendance by team
    - License: Proprietary — Disney Terms of Use
-3. NFL Quarterback Rating
-   - Sources:https://www.espn.com/nfl/qbr/_/season/2019
-            https://www.espn.com/nfl/qbr/_/season/2020
-            https://www.espn.com/nfl/qbr/_/season/2021
-            https://www.espn.com/nfl/qbr/_/season/2022
-            https://www.espn.com/nfl/qbr/_/season/2023
-   - Years: 2019-2023
-   - Includes: Every quarterback's rating of each season
-   - License: 	ESPN proprietary data
+3. NFL Team Defensive Sack Dataset 
+- Sources:
+- [2019 Defensive Sacks](https://www.nfl.com/stats/team-stats/defense/passing/2019/reg/all)
+- [2020 Defensive Sacks](https://www.nfl.com/stats/team-stats/defense/passing/2020/reg/all)
+- [2021 Defensive Sacks](https://www.nfl.com/stats/team-stats/defense/passing/2021/reg/all)
+- [2022 Defensive Sacks](https://www.nfl.com/stats/team-stats/defense/passing/2022/reg/all)
+- [2023 Defensive Sacks](https://www.nfl.com/stats/team-stats/defense/passing/2023/reg/all)
+- Years: 2019-2023
+- Includes: Every teams defensive sack statistics
+- License: 	Proprietary NFL.com
 4. NFL Team Data 2003–2023
-   - Source: https://www.kaggle.com/datasets/nickcantalupa/nfl-team-data-2003-2023
-   - Years: 2003–2023
-   - Includes team-level performance statistics and winning percentages.
-   - License: Public Domain
+- Source: https://www.kaggle.com/datasets/nickcantalupa/nfl-team-data-2003-2023
+- Years: 2003–2023
+- Includes team-level performance statistics and winning percentages.
+- License: Public Domain
 
 The overlapping period is 2003–2019 for the first wrangled dataset and 2003-2023 for the second wrangled dataset.
 
