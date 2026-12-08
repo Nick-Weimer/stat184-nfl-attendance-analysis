@@ -43,7 +43,7 @@ Is there a significant correlation between NFL teams' winning percentages and th
    - Includes team-level performance statistics and winning percentages.
    - License: Public Domain
 
-The overlapping period is 2003–2019.
+The overlapping period is 2003–2023.
 
 ## Project Plan
 1. Import both datasets into R.
