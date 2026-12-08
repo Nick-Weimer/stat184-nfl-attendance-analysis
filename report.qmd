@@ -19,6 +19,14 @@ execute:
 library(tidyverse)
 ```
 
+## Statistical Analysis
+
+Null hypothesis (H0): There is no linear correlation between either team winning percentage or quarterback rating and home attendance (rho = 0).
+
+Alternative hypothesis (H1): There is a nonzero linear correlation (rho != 0).
+
+We plan to estimate the Pearson correlation coefficient, conduct a two-sided correlation test, and report a 95% confidence interval.
+
 ```{r}
 #| label: load-data
 
