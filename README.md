@@ -59,7 +59,7 @@ The overlapping period is 2003–2019 for the first wrangled dataset and 2003-20
 ## Planned Visualizations
 - Distribution of home-game attendance rates (Histogram).
 - Scatterplot of team winning percentage versus attendance, with a fitted regression line.
-- Distribution of QB rating (Histogram).
+- Distribution of sacks recorded (Bar-graph).
 
 ## Statistical Analysis
 Null hypothesis (H0): There is no linear correlation between either team winning percentage or quarterback rating and home attendance (rho = 0).
