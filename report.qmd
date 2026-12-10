@@ -29,7 +29,15 @@ Winning is not the only possible explanation for attendance. Stadium capacity, l
 
 For the first question, we use the [NFL Stadium Attendance Dataset](https://www.kaggle.com/datasets/sujaykapadnis/nfl-stadium-attendance-dataset) and [NFL Team Data 2003–2023](https://www.kaggle.com/datasets/nickcantalupa/nfl-team-data-2003-2023). The first provides team-season attendance values repeated across weekly records; the second provides one season-level record per team. The overlapping years are 2003–2019. Source terms should be checked before sharing the raw files publicly.
 
+<<<<<<< HEAD
 The analysis uses **season-long home attendance totals**, not capacity-adjusted attendance rates. A true attendance rate would require stadium capacity or another clearly defined denominator.
+=======
+Null hypothesis (H0): There is no linear correlation between either team winning percentage or defensive performance and home attendance (rho = 0).
+
+Alternative hypothesis (H1): There is a nonzero linear correlation (rho != 0).
+
+We plan to estimate the Pearson correlation coefficient, conduct a two-sided correlation test, and report a 95% confidence interval.
+>>>>>>> 8a83577029967c23703a88ef6576be116eda297f
 
 ```{r}
 #| label: load-data
@@ -261,7 +269,13 @@ results_text <- paste0(
 cat(strwrap(results_text, width = 80), sep = "\n")
 ```
 
+<<<<<<< HEAD
 ## Total NFL Home Attendance Over Time
+=======
+Our sample correlation was 0.142, indicating there is a weak correlation between the variables. Our 95% confidence interval was (0.058 to 0.223), Showing that there is still not much of a relationship between the winning percentage and home attendance, and we can conclude we are 95% confident that the true population correlation between winning percentage and home attendance falls between 0.058 and 0.223, assuming the test's assumptions are satisfied. Since the confidence interval does not contain zero and the p-value of 0.0009 is less than our significance level of 0.05, we reject the null hypothesis. Although the relationship is statistically significant, the weak correlation suggests that winning percentage alone is not a strong predictor of home attendance. Other factors, such as stadium capacity, ticket prices, market size, and fan loyalty, may also influence attendance. Additionally, these results demonstrate an association between the two variables rather than a causal relationship.
+
+## Distribution of Total Home Attendance over the years. 
+>>>>>>> 8a83577029967c23703a88ef6576be116eda297f
 
 The following graph shows total NFL home attendance
 by season from 2003 through 2019.
