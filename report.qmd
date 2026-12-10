@@ -29,7 +29,7 @@ To answer this question, we will combine NFL attendance and team performance dat
 
 ## Statistical Analysis
 
-Null hypothesis (H0): There is no linear correlation between either team winning percentage or quarterback rating and home attendance (rho = 0).
+Null hypothesis (H0): There is no linear correlation between either team winning percentage or defensive performance and home attendance (rho = 0).
 
 Alternative hypothesis (H1): There is a nonzero linear correlation (rho != 0).
 
