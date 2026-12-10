@@ -19,6 +19,10 @@ execute:
 library(tidyverse)
 ```
 
+## Introduction
+
+
+
 ## Statistical Analysis
 
 Null hypothesis (H0): There is no linear correlation between either team winning percentage or quarterback rating and home attendance (rho = 0).
@@ -244,12 +248,18 @@ cat(strwrap(results_text, width = 80), sep = "\n")
 
 ## Distribution of Home Attendance over the years. 
 
-The following shows a line graph of the total home attendance per year from 2003-2019. We can see a very stable pattern in the lines, with the
-center of the data mostly being in between 500,000 and 600,000 total. However, in the last 3 years, we can see the range of the attendance increasing, largely due to teams with small stadiums and poor team performance. The Chargers had the lowest through those years, as they were in process of building a new stadium, so they were relocated to a smaller stadium. 
+The following shows a line graph of the total home attendance per year for the whole NFL from 2003-2019. We can see several increases and decreases in the total, with 2016 having the highest and 2019 having the lowest.   
 
 #| label: fig-attendance-over-time
+yearly_attendance <- nfl_clean |>
+  group_by(year) |>
+  summarise(
+    total_attendance = sum(home_attendance, na.rm = TRUE),
+    .groups = "drop"
+  )
+
 ```{r}
-ggplot(nfl_clean, aes(x = year, y = home_attendance)) +
+ggplot(yearly_attendance, aes(x = year, y = total_attendance)) +
   geom_line(color = "blue", linewidth = 1) +
   geom_point(color = "blue") +
   scale_y_continuous(labels = scales::label_comma()) +
