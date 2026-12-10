@@ -69,13 +69,33 @@ Alternative hypothesis (H1): There is a nonzero linear correlation (rho != 0).
 We plan to estimate the Pearson correlation coefficient, conduct a two-sided correlation test, and report a 95% confidence interval.
 
 ## How to Reproduce
-1. NOT COMPLETE
+1. Clone or download this GitHub repository into Posit Cloud or RStudio.
+2. Open the `report.qmd` file in the project directory.
+3. Install the required R packages, including `tidyverse`, if they are not already installed.
+4. Verify that the original NFL datasets are located in `data/raw/` and that the cleaned dataset is available in `data/clean/`.
+5. In RStudio, select **Session > Restart R** to clear the current environment.
+6. Click **Render** in the Quarto editor to execute the R code and generate the final report.
+7. The report includes the data wrangling process, summary statistics, visualizations, and statistical analysis
+
+All project files use relative paths so the report can be reproduced without relying on files outside the repository.
 
 ## Repository Files
-- NOT COMPLETE
+- **`README.md`** — Provides the project overview, research question, data sources, and instructions for reproducing the analysis.
+- **`report.qmd`** — Main Quarto document containing R code for data cleaning, statistical analysis, visualizations, and interpretation of results.
+- **`data/raw/`** — Contains the original NFL datasets before any cleaning or modifications.
+- **`data/clean/nfl_clean.csv`** — Cleaned dataset combining NFL team winning percentages and home attendance for the 2003–2019 seasons.
+- **`report.html`** — Rendered HTML version of the final project report.
+- **`ai-log.md`** — Documents the group's use of generative AI, including conversation links, contributors, and explanations of how AI-assisted suggestions were used.
+- **`project.Rproj`** — RStudio project configuration file.
 
 ## AI Use and Code Sources
-- NOT COMPLETE
+Our group used ChatGPT throughout the project to assist with R programming, GitHub connection, and visualization development.
+
+All AI-assisted suggestions were reviewed, tested, and modified as necessary by group members. The final code, analysis, and interpretations remain the responsibility of our group.
+
+A detailed record of our AI conversations is provided below.
+
+**(ai-log.md)**
 
 ## Course
 STAT 184 – Introduction to R
