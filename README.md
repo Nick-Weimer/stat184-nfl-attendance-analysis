@@ -53,7 +53,7 @@ The overlapping period is 2003–2019 for the first wrangled dataset and 2003-20
 1. Import all datasets into R.
 2. Clean and standardize team names, seasons, and relevant variables.
 3. Join the datasets by team and season for our first cleaned dataset.
-4. Calculate season-level home attendance metrics and summarize winning percentages and QB ratings.
+4. Calculate season-level home attendance metrics and summarize winning percentages and defensive performance.
 5. Explore the relationship through tables, graphics, and statistical inference.
 
 ## Planned Visualizations
@@ -62,7 +62,7 @@ The overlapping period is 2003–2019 for the first wrangled dataset and 2003-20
 - Distribution of sacks recorded (Bar-graph).
 
 ## Statistical Analysis
-Null hypothesis (H0): There is no linear correlation between either team winning percentage or quarterback rating and home attendance (rho = 0).
+Null hypothesis (H0): There is no linear correlation between either team winning percentage or defensive performance and home attendance (rho = 0).
 
 Alternative hypothesis (H1): There is a nonzero linear correlation (rho != 0).
 
