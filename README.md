@@ -8,12 +8,12 @@
 - Nick Weimer
 
 ## Project Overview
-This project investigates the relationship between NFL team winning percentages and home-game attendance as well as QB rating. Our goal is to determine whether more successful NFL teams consistently attract higher attendance, whether QB rating attracts higher attendance, and if there is a statistically significant correlation between team performance and fan attendance.
+This project investigates the relationship between NFL team winning percentages and home-game attendance as well as defensive performance. Our goal is to determine whether more successful NFL teams consistently attract higher attendance and if there is a statistically significant correlation between fan attendance and team performance.
 
 ## Research Question
 Is there a significant correlation between NFL teams' winning percentages and their home-game attendance rates?
 
-Is there a significant correlation between players' quarterback ratings and their respective teams' home-game attendance rates?
+Is there a relationship between NFL game attendance and defensive performance via sacks recorded from 2019 to 2023?
 
 ## Datasets
 1. NFL Stadium Attendance Dataset
