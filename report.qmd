@@ -21,40 +21,47 @@ library(tidyverse)
 
 ## Introduction
 
-The National Football League (NFL) is one of the most popular professional sports leagues in the United States, attracting millions of fans to games each year. While factors such as stadium capacity, ticket prices, location, and fan loyalty can influence attendance, we wanted to investigate whether a team's overall performance also plays a significant role.
+Our project explores how NFL team performance is associated with home-game attendance. Our first question asks whether team winning percentage is linearly associated with season-long home attendance during 2003–2019. Our second question asks whether team defensive sacks are associated with attendance in 2019–2023. The first analysis is reproducible below; the second requires the group's separate 2019–2023 source files and analysis to be inserted before final submission.
 
-The main question of our project is whether there is a statistically significant relationship between an NFL team's winning percentage and its total home attendance from 2003 to 2019. We expect to find a positive relationship between these two variables, as fans may be more interested in attending games when their team is performing well. However, we also recognize that some teams may maintain high attendance regardless of their performance due to having a loyal fan base.
+Winning is not the only possible explanation for attendance. Stadium capacity, location, ticket prices, and long-term fan loyalty may also matter. These are observational associations, not tests of whether performance causes attendance changes.
 
-To answer this question, we will combine NFL attendance and team performance datasets, clean and organize the data, and use summary statistics, visualizations, and a Pearson correlation test to determine the strength, direction, and statistical significance of the relationship.
+## Data
 
-## Statistical Analysis
+For the first question, we use the [NFL Stadium Attendance Dataset](https://www.kaggle.com/datasets/sujaykapadnis/nfl-stadium-attendance-dataset) and [NFL Team Data 2003–2023](https://www.kaggle.com/datasets/nickcantalupa/nfl-team-data-2003-2023). The first provides team-season attendance values repeated across weekly records; the second provides one season-level record per team. The overlapping years are 2003–2019. Source terms should be checked before sharing the raw files publicly.
 
-Null hypothesis (H0): There is no linear correlation between either team winning percentage or quarterback rating and home attendance (rho = 0).
-
-Alternative hypothesis (H1): There is a nonzero linear correlation (rho != 0).
-
-We plan to estimate the Pearson correlation coefficient, conduct a two-sided correlation test, and report a 95% confidence interval.
+The analysis uses **season-long home attendance totals**, not capacity-adjusted attendance rates. A true attendance rate would require stadium capacity or another clearly defined denominator.
 
 ```{r}
 #| label: load-data
-
-attendance_raw <- read_csv("data/raw/attendance.csv")
-
-team_data_raw <- read_csv(
-  "data/raw/raw_NFLTeamData.csv"
+attendance_raw <- read_csv(
+  "data/raw/attendance.csv",
+  show_col_types = FALSE
 )
+team_data_raw <- read_csv(
+  "data/raw/raw_NFLTeamData.csv",
+  show_col_types = FALSE
+)
+
+source_counts <- tibble(
+  dataset = c("Attendance", "Team performance"),
+  original_rows = c(nrow(attendance_raw), nrow(team_data_raw))
+)
+knitr::kable(source_counts, caption = "Raw data source row counts")
 ```
 
 ```{r}
-#| label: inspect-raw-data
-
-glimpse(attendance_raw)
-
-glimpse(team_data_raw)
-
-nrow(attendance_raw)
-nrow(team_data_raw)
+#| label: tbl-variable-definitions
+#| tbl-cap: "Variables used in the 2003–2019 analysis."
+variable_definitions <- tribble(
+  ~Variable, ~Type, ~Units, ~Meaning,
+  "year", "Integer", "Season", "NFL season year",
+  "team", "Character", "Team name", "NFL franchise name",
+  "home_attendance", "Numeric", "People per season", "Season-long home attendance total",
+  "win_loss_perc", "Numeric", "Proportion (0–1)", "Team's season winning percentage"
+)
+knitr::kable(variable_definitions)
 ```
+
 ## Wrangling
 
 We first restrict both datasets to the 2003–2019 NFL seasons, which are the years shared by our data sources.
@@ -226,6 +233,8 @@ ggplot(nfl_clean, aes(
   ) +
   theme_minimal()
 ```
+@fig-win-attendance shows a slight positive trend, but the points are widely dispersed. The fitted line summarizes a linear association rather than a causal effect.
+
 ### Correlation Test and Confidence Interval
 
 The two-sided correlation test determines whether there really is a significant 
@@ -252,17 +261,39 @@ results_text <- paste0(
 cat(strwrap(results_text, width = 80), sep = "\n")
 ```
 
-## Distribution of Total Home Attendance over the years. 
+## Total NFL Home Attendance Over Time
 
-The following shows a line graph of the total home attendance per year for the whole NFL from 2003-2019. We can see several increases and decreases in the total, with 2016 having the highest and 2019 having the lowest.   
+The following graph shows total NFL home attendance
+by season from 2003 through 2019.
 
+```{r}
 #| label: fig-attendance-over-time
+#| fig-cap: "Total NFL home attendance by season, 2003–2019."
+#| fig-alt: "Line graph showing changes in total NFL home attendance from 2003 through 2019."
+
 yearly_attendance <- nfl_clean |>
   group_by(year) |>
   summarise(
     total_attendance = sum(home_attendance, na.rm = TRUE),
     .groups = "drop"
   )
+
+ggplot(
+  yearly_attendance,
+  aes(x = year, y = total_attendance)
+) +
+  geom_line(color = "blue", linewidth = 1) +
+  geom_point(color = "blue") +
+  scale_x_continuous(breaks = 2003:2019) +
+  scale_y_continuous(labels = scales::label_comma()) +
+  labs(
+    title = "Total NFL Home Attendance Over Time",
+    x = "Season",
+    y = "Total Home Attendance"
+  ) +
+  theme_minimal()
+```
+
 
 ```{r}
 ggplot(yearly_attendance, aes(x = year, y = total_attendance)) +
@@ -302,8 +333,12 @@ ggplot(nfl_clean, aes(x = home_attendance)) +
   theme_minimal()
 ```
 
+## Conclusion
+
+For 2003–2019, the sample correlation between team winning percentage and total home attendance is `r round(unname(cor_test$estimate), 3)`. The result suggests a positive but small linear association. Stadium size and location, ticket prices, and fan loyalty are not controlled for, and repeated observations of franchises across years complicate the standard correlation test's independence assumption. Future work could use per-home-game averages or stadium capacity-adjusted attendance and account for team effects.
+
 ## AI Use
 
 ChatGPT was used to assist with organizing the report, developing a custom summary statistics function, creating visualizations, troubleshooting R code, and reviewing the project requirements. Group members reviewed the AI-generated suggestions and were responsible for verifying the code, statistical results, and interpretations.
 
-Additional documentation of AI usage can be found in our [AI Use Log](ai-log.md).
+Additional documentation of AI usage can be found in our (ai-log.md).
