@@ -1,0 +1,17 @@
+library(tidyverse)
+
+# Import cleaned defensive sack data
+sacks_clean <- read_csv("sacks_clean.csv")
+
+# Calculate average sacks per game by year
+sacks_year <- sacks_clean %>%
+  group_by(year) %>%
+  summarise(average_sacks = sum(sacks) / sum(games))
+
+# Create bar graph
+ggplot(sacks_year, aes(x = factor(year), y = average_sacks)) +
+  geom_col(fill = "steelblue") +
+  labs(title = "Average NFL Defensive Sacks (2019-2023)",
+       x = "Year",
+       y = "Average Sacks per Team per Game") +
+  theme_minimal()
