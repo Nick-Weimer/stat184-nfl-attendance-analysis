@@ -132,6 +132,8 @@ write_csv(nfl_clean, "data/clean/nfl_clean.csv")
 
 Next we calculate the Median, Mean, Standard Deviation, Minimum, and Maximum.
 
+We can see that the mean of win percentage is almost exactly 50%, and the mean home attendance is about 542,600. The medians of both variables also fall very close to their medians, with values 50 and 545,000 respectively. The minimum and maximum for win percentage was 0 and 100, indicating that at least one team in all of the 544 observations went winless or undefeated from 2003 to 2019. The standard deviation for win percentage was 19.38, indicating that was a wide spread of data, and most values sit about 20 units away from the mean. On the other hand, the standard deviation of total home attendance was about 66,600, which shows a fairly clustered center of data, meaning that home attendance is not as spread as win percentage. 
+
 ```{r}
 # Summarizes the center and spread of a numeric variable
 summarize_variable <- function(values) 
