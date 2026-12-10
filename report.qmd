@@ -246,7 +246,7 @@ results_text <- paste0(
 cat(strwrap(results_text, width = 80), sep = "\n")
 ```
 
-## Distribution of Home Attendance over the years. 
+## Distribution of Total Home Attendance over the years. 
 
 The following shows a line graph of the total home attendance per year for the whole NFL from 2003-2019. We can see several increases and decreases in the total, with 2016 having the highest and 2019 having the lowest.   
 
@@ -267,6 +267,31 @@ ggplot(yearly_attendance, aes(x = year, y = total_attendance)) +
     title = "Total NFL Attendance Over Time",
     x = "Year",
     y = "Total NFL Attendance"
+  ) +
+  theme_minimal()
+```
+## Histogram of Home Attendance
+
+The following histogram shows that the distribution of home attendance is mostly left-skewed and approximately normal. There are a few potential outliers, and the center of the data appears to be around 570,000. 
+
+```{r}
+#| label: fig-attendance-distribution
+#| fig-cap: "Distribution of NFL home attendance per season, 2003–2019."
+#| fig-alt: "Histogram showing the distribution of total home attendance across NFL team-seasons."
+
+ggplot(nfl_clean, aes(x = home_attendance)) +
+  geom_histogram(
+    bins = 30,
+    fill = "blue",
+    color = "white"
+  ) +
+  scale_x_continuous(
+    labels = scales::label_comma()
+  ) +
+  labs(
+    title = "Distribution of NFL Home Attendance",
+    x = "Total Home Attendance per Season",
+    y = "Number of Team-Seasons"
   ) +
   theme_minimal()
 ```
