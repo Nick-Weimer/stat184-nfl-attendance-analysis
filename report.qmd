@@ -21,7 +21,11 @@ library(tidyverse)
 
 ## Introduction
 
+The National Football League (NFL) is one of the most popular professional sports leagues in the United States, attracting millions of fans to games each year. While factors such as stadium capacity, ticket prices, location, and fan loyalty can influence attendance, we wanted to investigate whether a team's overall performance also plays a significant role.
 
+The main question of our project is whether there is a statistically significant relationship between an NFL team's winning percentage and its total home attendance from 2003 to 2019. We expect to find a positive relationship between these two variables, as fans may be more interested in attending games when their team is performing well. However, we also recognize that some teams may maintain high attendance regardless of their performance due to having a loyal fan base.
+
+To answer this question, we will combine NFL attendance and team performance datasets, clean and organize the data, and use summary statistics, visualizations, and a Pearson correlation test to determine the strength, direction, and statistical significance of the relationship.
 
 ## Statistical Analysis
 
