@@ -12,4 +12,10 @@
 - **Group Member:** Nick Mannone
 - **Link** https://chatgpt.com/share/6b185445-1d30-83ea-8416-ddb45406a6eb
 
-## Conversation 3: 
+## Conversation 3: Assistance with scrapping, cleaning, and graphing data
+- **Tool:** ChatGPT
+- **Date:** 12/10/2026
+- **Group Member: ** Dylan Bonasera
+- **Link:** https://chatgpt.com/share/6b1afcc9-8250-83e9-83d9-b3abde71c561
+
+
