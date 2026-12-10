@@ -1,0 +1,17 @@
+library(tidyverse)
+
+# Import cleaned attendance data
+attendance_clean <- read_csv("attendance_clean.csv")
+
+# Calculate average attendance by year
+attendance_year <- attendance_clean %>%
+  group_by(year) %>%
+  summarise(attendance = mean(average_attendance, na.rm = TRUE))
+
+# Create bar graph
+ggplot(attendance_year, aes(x = factor(year), y = attendance)) +
+  geom_col(fill = "steelblue") +
+  labs(title = "Average NFL Home Attendance (2019-2023)",
+       x = "Year",
+       y = "Average Home Attendance") +
+  theme_minimal()
