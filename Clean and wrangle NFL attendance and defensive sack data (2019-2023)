@@ -1,0 +1,77 @@
+library(tidyverse)
+library(rvest)
+
+# Import defensive sack data
+sacks_2019 <- read_html("https://www.nfl.com/stats/team-stats/defense/passing/2019/reg/all") %>% html_table()
+sacks_2020 <- read_html("https://www.nfl.com/stats/team-stats/defense/passing/2020/reg/all") %>% html_table()
+sacks_2021 <- read_html("https://www.nfl.com/stats/team-stats/defense/passing/2021/reg/all") %>% html_table()
+sacks_2022 <- read_html("https://www.nfl.com/stats/team-stats/defense/passing/2022/reg/all") %>% html_table()
+sacks_2023 <- read_html("https://www.nfl.com/stats/team-stats/defense/passing/2023/reg/all") %>% html_table()
+
+# Import attendance data
+attendance_2019 <- read_html("https://www.espn.com/nfl/attendance/_/year/2019") %>% html_table()
+attendance_2020 <- read_html("https://www.espn.com/nfl/attendance/_/year/2020") %>% html_table()
+attendance_2021 <- read_html("https://www.espn.com/nfl/attendance/_/year/2021") %>% html_table()
+attendance_2022 <- read_html("https://www.espn.com/nfl/attendance/_/year/2022") %>% html_table()
+attendance_2023 <- read_html("https://www.espn.com/nfl/attendance/_/year/2023") %>% html_table()
+
+# Combine sack data
+sacks_data <- bind_rows(
+  mutate(sacks_2019[[1]], year = 2019),
+  mutate(sacks_2020[[1]], year = 2020),
+  mutate(sacks_2021[[1]], year = 2021),
+  mutate(sacks_2022[[1]], year = 2022),
+  mutate(sacks_2023[[1]], year = 2023)
+)
+
+# Combine attendance data
+attendance_data <- bind_rows(
+  mutate(attendance_2019[[1]], year = 2019),
+  mutate(attendance_2020[[1]], year = 2020),
+  mutate(attendance_2021[[1]], year = 2021),
+  mutate(attendance_2022[[1]], year = 2022),
+  mutate(attendance_2023[[1]], year = 2023)
+)
+
+# Clean sack data
+sacks_clean <- sacks_data %>%
+  select(year, Team, Sck) %>%
+  rename(team = Team, sacks = Sck) %>%
+  mutate(team = str_squish(team),
+         sacks = as.numeric(sacks)) %>%
+  drop_na() %>%
+  distinct()
+
+# Calculate sacks per game
+sacks_clean <- sacks_clean %>%
+  mutate(games = if_else(year <= 2020, 16, 17),
+         games = if_else(year == 2022 &
+                           str_detect(team, "Bills|Bengals"), 16, games),
+         sacks_per_game = sacks / games)
+
+# Clean attendance data
+attendance_clean <- attendance_data %>%
+  filter(str_detect(X1, "^[0-9]+$")) %>%
+  select(year, X2, X3, X4, X5) %>%
+  rename(team = X2,
+         home_games = X3,
+         total_attendance = X4,
+         average_attendance = X5) %>%
+  mutate(home_games = parse_number(as.character(home_games)),
+         total_attendance = parse_number(as.character(total_attendance)),
+         average_attendance = parse_number(as.character(average_attendance))) %>%
+  distinct()
+
+# Check cleaned datasets
+View(sacks_clean)
+View(attendance_clean)
+
+count(sacks_clean, year)
+count(attendance_clean, year)
+
+colSums(is.na(sacks_clean))
+colSums(is.na(attendance_clean))
+
+# Export cleaned datasets locally
+write_csv(sacks_clean, "sacks_clean.csv")
+write_csv(attendance_clean, "attendance_clean.csv")
