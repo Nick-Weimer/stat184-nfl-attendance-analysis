@@ -75,3 +75,17 @@ colSums(is.na(attendance_clean))
 # Export cleaned datasets locally
 write_csv(sacks_clean, "sacks_clean.csv")
 write_csv(attendance_clean, "attendance_clean.csv")
+
+nrow(sacks_clean)
+nrow(attendance_clean)
+
+glimpse(sacks_clean)
+glimpse(attendance_clean)
+
+
+dir.create("data/clean", recursive = TRUE, showWarnings = FALSE)
+
+write_csv(sacks_clean, "data/clean/sacks_clean.csv")
+
+write_csv(attendance_clean, "data/clean/attendance_clean.csv")
+

@@ -1,5 +1,5 @@
 ---
-title: "NFL Attendance vs. Team Winning Percentage"
+title: "NFL Attendance and Team Performance: Winning Percentage and Defensive Sacks"
 author: "Dylan Bonasera, Elijah Grandas, Nick Mannone, Nick Weimer"
 date: today
 format:
@@ -21,7 +21,7 @@ library(tidyverse)
 
 ## Introduction
 
-Our project explores how NFL team performance is associated with home-game attendance. Our first question asks whether team winning percentage is linearly associated with season-long home attendance during 2003–2019. Our second question asks whether team defensive sacks are associated with attendance in 2019–2023. The first analysis is reproducible below; the second requires the group's separate 2019–2023 source files and analysis to be inserted before final submission.
+Our project explores how NFL team performance is associated with home-game attendance. Our first question asks whether team winning percentage is linearly associated with season-long home attendance during 2003–2019. Our second question asks whether team defensive sacks are associated with attendance in 2019–2023. We investigate two relationships between NFL team performance and attendance. First, we analyze winning percentage and season-long home attendance from 2003–2019. Second, we examine defensive sacks and average home-game attendance from 2019–2023. Both analyses use observational NFL data to investigate associations rather than causal effects.
 
 Winning is not the only possible explanation for attendance. Stadium capacity, location, ticket prices, and long-term fan loyalty may also matter. These are observational associations, not tests of whether performance causes attendance changes.
 
@@ -36,6 +36,8 @@ Null hypothesis (H0): There is no linear correlation between either team winning
 Alternative hypothesis (H1): There is a nonzero linear correlation (rho != 0).
 
 We plan to estimate the Pearson correlation coefficient, conduct a two-sided correlation test, and report a 95% confidence interval.
+
+For the second research question, we use NFL.com defensive team statistics and ESPN NFL attendance statistics from 2019–2023. The defensive data provide season-level sack totals, while the attendance data provide home-game attendance information. We match records by team and season to examine whether defensive performance is associated with average home-game attendance.
 
 
 ```{r}
@@ -68,6 +70,69 @@ variable_definitions <- tribble(
 )
 knitr::kable(variable_definitions)
 ```
+
+
+
+```{r}
+#| label: load-sacks-attendance-data
+
+attendance_2023 <- read_csv(
+  "data/clean/attendance_clean.csv",
+  show_col_types = FALSE
+)
+
+sacks_2023 <- read_csv(
+  "data/clean/sacks_clean.csv",
+  show_col_types = FALSE
+)
+
+# Inspect each dataset
+glimpse(attendance_2019_2023)
+glimpse(sacks_2019_2023)
+
+# Check team names before joining
+sort(unique(attendance_2019_2023$team))
+sort(unique(sacks_2019_2023$team))
+```
+
+
+```{r}
+#| label: join-sacks-attendance
+
+# Check for duplicate team-season records
+attendance_2023 |>
+  count(year, team) |>
+  filter(n > 1)
+
+sacks_2023 |>
+  count(year, team) |>
+  filter(n > 1)
+
+# Identify records without a matching team and year
+attendance_2023 |>
+  anti_join(
+    sacks_2023,
+    by = c("year", "team")
+  )
+
+sacks_2023 |>
+  anti_join(
+    attendance_2023,
+    by = c("year", "team")
+  )
+
+# Join only after resolving unmatched records
+nfl_sacks_attendance <- attendance_2023 |>
+  inner_join(
+    sacks_2023,
+    by = c("year", "team"),
+    relationship = "one-to-one"
+  )
+
+nrow(nfl_sacks_attendance)
+glimpse(nfl_sacks_attendance)
+```
+
 
 ## Wrangling
 
@@ -217,6 +282,26 @@ cat(strwrap(results_text, width = 80), sep = "\n")
 
 The Pearson correlation test identified a statistically significant but weak positive linear relationship between NFL team winning percentage and total home attendance from 2003–2019 (r = 0.142, p ≈ 0.0009, 95% CI: 0.058–0.223). Since the p-value is below 0.05, we reject the null hypothesis of zero population correlation under the test's assumptions. However, the small correlation suggests that winning percentage alone is not strongly associated with attendance. These observational results do not establish causation.
 
+### Defensive Sacks vs. Home Attendance (2019–2023)
+
+```{r}
+#| label: sacks-correlation-test
+
+sacks_analysis <- nfl_sacks_attendance |>
+  filter(
+    !is.na(average_attendance),
+    !is.na(sacks_per_game)
+  )
+
+sacks_cor_test <- cor.test(
+  sacks_analysis$sacks_per_game,
+  sacks_analysis$average_attendance,
+  method = "pearson"
+)
+
+sacks_cor_test
+```
+
 
 ## Graphics
 
@@ -271,6 +356,50 @@ ggplot(nfl_clean, aes(
   theme_minimal()
 ```
 @fig-win-attendance shows a slight positive trend, but the points are widely dispersed. The fitted line summarizes a linear association rather than a causal effect.
+
+
+```{r}
+#| label: fig-sacks-attendance
+#| fig-cap: "Defensive sacks per game versus average home attendance, 2019–2023."
+#| fig-alt: "Scatterplot comparing NFL defensive sacks per game with average home-game attendance for team-seasons from 2019 through 2023."
+
+sacks_r <- cor(
+  sacks_analysis$sacks_per_game,
+  sacks_analysis$average_attendance
+)
+
+sacks_label <- paste0(
+  "r = ", round(sacks_r, 3)
+)
+
+ggplot(
+  sacks_analysis,
+  aes(
+    x = sacks_per_game,
+    y = average_attendance
+  )
+) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(method = "lm") +
+  annotate(
+    "label",
+    x = -Inf,
+    y = Inf,
+    label = sacks_label,
+    hjust = -0.1,
+    vjust = 1.5
+  ) +
+  scale_y_continuous(
+    labels = scales::label_comma()
+  ) +
+  labs(
+    title = "Defensive Sacks vs. Home Attendance (2019–2023)",
+    x = "Defensive Sacks per Game",
+    y = "Average Home-Game Attendance"
+  ) +
+  theme_minimal()
+```
+
 
 ## Total NFL Home Attendance Over Time
 
