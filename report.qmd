@@ -72,7 +72,6 @@ knitr::kable(variable_definitions)
 ```
 
 
-
 ```{r}
 #| label: load-sacks-attendance-data
 
@@ -87,48 +86,94 @@ sacks_2023 <- read_csv(
 )
 
 # Inspect each dataset
-glimpse(attendance_2019_2023)
-glimpse(sacks_2019_2023)
+glimpse(attendance_2023)
+glimpse(sacks_2023)
 
 # Check team names before joining
-sort(unique(attendance_2019_2023$team))
-sort(unique(sacks_2019_2023$team))
+sort(unique(attendance_2023$team))
+sort(unique(sacks_2023$team))
 ```
+
+
+```{r}
+#| label: standardize-team-names
+
+# Match ESPN city names to NFL franchise identifiers
+team_lookup <- c(
+  "Arizona" = "cardinals",
+  "Atlanta" = "falcons",
+  "Baltimore" = "ravens",
+  "Buffalo" = "bills",
+  "Carolina" = "panthers",
+  "Chicago" = "bears",
+  "Cincinnati" = "bengals",
+  "Cleveland" = "browns",
+  "Dallas" = "cowboys",
+  "Denver" = "broncos",
+  "Detroit" = "lions",
+  "Green Bay" = "packers",
+  "Houston" = "texans",
+  "Indianapolis" = "colts",
+  "Jacksonville" = "jaguars",
+  "Kansas City" = "chiefs",
+  "LA Chargers" = "chargers",
+  "LA Rams" = "rams",
+  "Las Vegas" = "raiders",
+  "Oakland" = "raiders",
+  "Miami" = "dolphins",
+  "Minnesota" = "vikings",
+  "New England" = "patriots",
+  "New Orleans" = "saints",
+  "NY Giants" = "giants",
+  "NY Jets" = "jets",
+  "Philadelphia" = "eagles",
+  "Pittsburgh" = "steelers",
+  "San Francisco" = "49ers",
+  "Seattle" = "seahawks",
+  "Tampa Bay" = "buccaneers",
+  "Tennessee" = "titans",
+  "Washington" = "washington"
+)
+
+# Standardize attendance team names
+attendance_2023 <- attendance_2023 |>
+  mutate(
+    team = str_squish(team),
+    team_id = unname(team_lookup[team])
+  )
+
+# Remove duplicate names like CowboysCowboys
+sacks_2023 <- sacks_2023 |>
+  mutate(
+    team = str_squish(team),
+    team_id = str_replace(team, "^(.+)\\1$", "\\1"),
+    team_id = str_to_lower(team_id),
+    team_id = case_when(
+      team_id %in% c(
+        "redskins", "football team",
+        "washington", "commanders"
+      ) ~ "washington",
+      TRUE ~ team_id
+    )
+  )
+```
+
 
 
 ```{r}
 #| label: join-sacks-attendance
 
-# Check for duplicate team-season records
-attendance_2023 |>
-  count(year, team) |>
-  filter(n > 1)
 
-sacks_2023 |>
-  count(year, team) |>
-  filter(n > 1)
-
-# Identify records without a matching team and year
-attendance_2023 |>
-  anti_join(
-    sacks_2023,
-    by = c("year", "team")
-  )
-
-sacks_2023 |>
-  anti_join(
-    attendance_2023,
-    by = c("year", "team")
-  )
-
-# Join only after resolving unmatched records
+# Join matching teams and seasons
 nfl_sacks_attendance <- attendance_2023 |>
   inner_join(
     sacks_2023,
-    by = c("year", "team"),
-    relationship = "one-to-one"
+    by = c("year", "team_id"),
+    relationship = "one-to-one",
+    suffix = c("_attendance", "_sacks")
   )
 
+# Verify joined data
 nrow(nfl_sacks_attendance)
 glimpse(nfl_sacks_attendance)
 ```
@@ -261,7 +306,7 @@ linear relationship between winning percentage and home attendance. A 95% confid
 for the population correlation coefficient is also calculated. 
 
 ```{r}
-cor_test <- cor.test(
+cor1_test <- cor.test(
   nfl_clean$win_loss_perc,
   nfl_clean$home_attendance,
   alternative = "two.sided",
@@ -270,11 +315,11 @@ cor_test <- cor.test(
 )
 
 results_text <- paste0(
-  "The sample correlation was ", round(cor_test$estimate, 3),
+  "The sample correlation was ", round(cor1_test$estimate, 3),
   ", with a 95% confidence interval from ",
-  round(cor_test$conf.int[1], 3), " to ",
-  round(cor_test$conf.int[2], 3),
-  ". The p-value was ", round(cor_test$p.value, 4), "."
+  round(cor1_test$conf.int[1], 3), " to ",
+  round(cor1_test$conf.int[2], 3),
+  ". The p-value was ", round(cor1_test$p.value, 4), "."
 )
 
 cat(strwrap(results_text, width = 80), sep = "\n")
@@ -301,6 +346,19 @@ sacks_cor_test <- cor.test(
 
 sacks_cor_test
 ```
+
+For the 2019–2023 analysis, the Pearson correlation
+coefficient between defensive sacks per game and average
+home attendance was `r round(unname(sacks_cor_test$estimate), 3)`.
+
+The p-value was `r signif(sacks_cor_test$p.value, 3)`,
+with a 95% confidence interval from
+`r round(sacks_cor_test$conf.int[1], 3)` to
+`r round(sacks_cor_test$conf.int[2], 3)`.
+
+These results describe an association and do not
+establish that defensive performance causes changes
+in attendance.
 
 
 ## Graphics
@@ -465,9 +523,39 @@ ggplot(nfl_clean, aes(x = home_attendance)) +
   theme_minimal()
 ```
 
+
 ## Conclusion
 
-For 2003–2019, the sample correlation between team winning percentage and total home attendance is `r round(unname(cor_test$estimate), 3)`. The result suggests a positive but small linear association. Stadium size and location, ticket prices, and fan loyalty are not controlled for, and repeated observations of franchises across years complicate the standard correlation test's independence assumption. Future work could use per-home-game averages or stadium capacity-adjusted attendance and account for team effects.
+Our analysis investigated two relationships between NFL
+team performance and home attendance.
+
+For 2003–2019, the Pearson correlation between winning
+percentage and total home attendance was
+`r round(unname(cor_test$estimate), 3)`.
+Although the relationship was statistically significant,
+the correlation was weak, suggesting that team winning
+percentage alone is not strongly associated with
+season-long home attendance.
+
+For 2019–2023, the Pearson correlation between defensive
+sacks per game and average home attendance was
+`r round(unname(sacks_cor_test$estimate), 3)`,
+with a p-value of
+`r signif(sacks_cor_test$p.value, 3)`.
+This analysis helps evaluate whether defensive performance
+is associated with attendance during the five-season period.
+
+Both analyses have limitations. Stadium capacity, ticket
+prices, location, and fan loyalty were not controlled for.
+Additionally, COVID-19 attendance restrictions in 2020
+may affect the second analysis, and repeated observations
+of teams across seasons complicate the assumption of
+independent observations.
+
+Future research could use stadium capacity-adjusted
+attendance rates, analyze results by franchise, and
+account for other factors influencing attendance.
+
 
 ## AI Use
 
